@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Эволюция технологий</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --bg: #0f172a;
+    --accent: #38bdf8;
+    --card: #1e293b;
+    --text: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ===== HEADER ===== */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #1e293b, #020617);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+header p {
+    max-width: 600px;
+    opacity: 0.8;
+}
+
+header a {
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: var(--accent);
+    color: black;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+header a:hover {
+    transform: scale(1.1);
+}
+
+/* ===== NAV ===== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(2,6,23,0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    z-index: 100;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 100px 10%;
+}
+
+section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+    display: grid;
+    gap: 20px;
+}
+
+.event {
+    background: var(--card);
+    padding: 20px;
+    border-left: 5px solid var(--accent);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.event:hover {
+    transform: translateX(10px);
+}
+
+/* ===== CARDS ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ===== BUTTON ===== */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: var(--accent);
+    cursor: pointer;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-content button {
+    margin-top: 20px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 30px;
+    text-align: center;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#history">История</a>
+    <a href="#tech">Технологии</a>
+    <a href="#future">Будущее</a>
+</nav>
+
+<header>
+    <h1>Эволюция технологий</h1>
+    <p>Интерактивный образовательный веб-проект, созданный на HTML, CSS и JavaScript</p>
+    <a href="#history">Начать изучение</a>
+</header>
+
+<section id="history">
+<h2>Ключевые этапы</h2>
+<div class="timeline">
+    <div class="event">1940 — первые электронные компьютеры</div>
+    <div class="event">1970 — персональные компьютеры</div>
+    <div class="event">1990 — интернет</div>
+    <div class="event">2010 — смартфоны и облака</div>
+    <div class="event">2020 — искусственный интеллект</div>
+</div>
+</section>
+
+<section id="tech">
+<h2>Современные технологии</h2>
+<div class="cards">
+    <div class="card">
+        <h3>Искусственный интеллект</h3>
+        <p>Машины, которые обучаются и анализируют данные</p>
+        <button onclick="openModal('ИИ')">Подробнее</button>
+    </div>
+    <div class="card">
+        <h3>Кибербезопасность</h3>
+        <p>Защита информации и сетей</p>
+        <button onclick="openModal('Безопасность')">Подробнее</button>
+    </div>
+    <div class="card">
+        <h3>Виртуальная реальность</h3>
+        <p>Погружение в цифровые миры</p>
+        <button onclick="openModal('VR')">Подробнее</button>
+    </div>
+</div>
+</section>
+
+<section id="future">
+<h2>Будущее</h2>
+<p style="text-align:center;max-width:700px;margin:auto">
+Будущие технологии изменят образование, медицину, энергетику и саму природу человеческой жизни.
+</p>
+</section>
+
+<footer>
+© 2026 Учебный веб-проект
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p>Этот блок демонстрирует работу JavaScript, событий и динамического интерфейса.</p>
+        <button onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+function openModal(title) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
